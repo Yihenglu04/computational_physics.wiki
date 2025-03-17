@@ -1,8 +1,8 @@
-#Goals
+# Goals
   
 The goal of this weeks lab to is to use python to build a model for the planetary motion.  At the same time, we will see which the Euler or the Euler-Cromer method is better for build the model.
 
-#Overview
+# Overview
  
 We started with analyzing the planetary motion between Sun and the Earth on the board.  We learned the unit we would use in the lab, Astronomical Units (where 1 AU is the distance between the Earth and Sun).  We also made a few assumptions about the motion, the Sun assumed to be fixed at a point and the Earth is moving around it with a fixed circular orbital.
 
@@ -10,7 +10,7 @@ To use python to determine the motion between Sun and the Earth, we will create 
 
 Then, we will use graphs to determine which Eular or Eular-Cromer method is better for the model.  At the same time, we changes a few value to see how they affect the orbital of the Earth.
 
-#Main Content and Code
+# Main Content and Code
 
 To begin with, we created the initial function.  The initial function can help us to state all the variables we needed for the model.  In this case, we initialized our time, x position, y position, x velocity, and y velocity arrays.  The code for the initialize function is:
 ```python
@@ -176,6 +176,7 @@ tarr, xarr, yarr, vxarr, vyarr = main(x0, y0, v0x, v0y, tmax, dt, cromer=False)
 ![Untitled](https://github.com/user-attachments/assets/16c1a4e0-e8b1-42ff-9344-85748d1d7f5e)
 With the Euler method, the orbit is not stable and the position will increase with time and the speed will decrease with time.  Thus, Euler-Cromer method is better than the Euler method.
 
+## Mars
 In the end, we will use the the code into the condition for Mars.  Which the distance is 1.52AU, initial velocity is 2*np.pi*1.52/1.88, and the time is 1.88 years.
 ```python
 #For Mars
