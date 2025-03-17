@@ -31,4 +31,35 @@ def initialize(x0, y0, v0x, v0y, tmax, dt):
   vyarr[0] = v0y
   return tarr, xarr, yarr, vxarr, vyarr
 ```
+The next step is to write the distance function, the purpose of this function is to calculate the distance between Sun and the Earth, r=(x^2+y^2).  The code is:
+```python
+# write your distance function here
+def distance(x, y):
+  r = np.sqrt(x**2 + y**2)
+  return r
+```
 
+The next function is the calculate the function.  In this function, we will also determine the acceleration in the x acceleration and the y acceleration.  In order to do so, we will change G*Msun into 4*pi^2.  The code will include both the Euler-Cromer method and the Euler method.  When cromer=true, we will use the Euler-Cromer method, cromer=false we will use the Euler method.
+```python
+# write your calculate function
+def calculate(tarr, xarr, yarr, vxarr, vyarr, dt, cromer=True):
+  for i in range(len(tarr)-1):
+    tarr[i+1] = tarr[i] + dt
+    # Compute acceleration (assuming inverse square law with G*M = 4 * pi^2 in AU^3/yr^2)
+    ax = - (4 * np.pi**2 * xarr[i]) /distance(xarr[i], yarr[i])**3
+    ay = - (4 * np.pi**2 * yarr[i]) /distance(xarr[i], yarr[i])**3
+    if cromer:
+            vxarr[i + 1] = vxarr[i] + ax * dt
+            vyarr[i + 1] = vyarr[i] + ay * dt
+            xarr[i + 1] = xarr[i] + vxarr[i + 1] * dt
+            yarr[i + 1] = yarr[i] + vyarr[i + 1] * dt
+    else:
+            xarr[i + 1] = xarr[i] + vxarr[i] * dt
+            yarr[i + 1] = yarr[i] + vyarr[i] * dt
+            vxarr[i + 1] = vxarr[i] + ax * dt
+            vyarr[i + 1] = vyarr[i] + ay * dt
+
+  return tarr, xarr, yarr, vxarr, vyarr
+```
+
+After we 
