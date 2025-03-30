@@ -76,5 +76,66 @@ percent_error_2sigma = (np.abs(1 - area_2sigma) / 1) * 100
 print(f"Percent error: {percent_error_2sigma:.4f}%")
 ```
 Lastly, −3σ≤x≤3σ.  We get the area under the Gaussian: 0.99729 and percent error: 0.2708%
+```python
+x_values_3sigma = np.linspace(-sigma*3, sigma*3, 100)
+y_values_3sigma = mygauss(x_values_3sigma, mean, sigma)
+area_3sigma = trap(y_values_3sigma, x_values_3sigma)
+print(f"Area under the gaussian: {area_3sigma:.5f}")
+percent_error_3sigma = (np.abs(1 - area_3sigma) / 1) * 100
+print(f"Percent error: {percent_error_3sigma:.4f}%")
+```
 
 ## Part 4
+We revisit parts 1 and 4, using python's built-in function to complete the integration.
+```python
+# import scipy.integrate.trapezoid
+import scipy.integrate
+# set up x and y arrays for the half circle
+x_values_halfcircle = np.linspace(-2, 2, 100)
+y_values_halfcircle = mycircle(x_values_halfcircle)
+# call scipy.integrate.trapezoid to perform the integration
+scipy_area_halfcircle = scipy.integrate.trapezoid(y_values_halfcircle, x_values_halfcircle)
+# print your result and the expected answer in a formatted print statement
+print(f"Area under the half circle: {scipy_area_halfcircle:.5f}")
+```
+The outcome is Area under the half circle: 6.27644
+```Python
+# import scipy.integrate.trapezoid
+import scipy.integrate
+# set up x and y arrays for the gaussian
+x_values_gaussian = np.linspace(-3, 3, 100)
+y_values_gaussian = mygauss(x_values_gaussian, mean, sigma)
+# call scipy.integrate.trapezoid to perform the integration between $-1\sigma \le x \le 1\sigma$.
+scipy_area_gaussian = scipy.integrate.trapezoid(y_values_gaussian, x_values_gaussian)
+# print your result and the expected answer in a formatted print statement
+print(f"Area under the gaussian: {scipy_area_gaussian:.5f}")
+```
+the output is Area under the gaussian: 0.99729
+
+## Part 5
+We calculate the area using Monte Carlo, the Monte Carlo method uses random sampling to approximate numerical solutions.  Our code is:
+```python
+def mcintegrate(f, xmin, xmax, ymin, ymax, visualize=False):
+  n = 15000
+  x = np.random.uniform(xmin, xmax, n)
+  y = np.random.uniform(ymin, ymax, n)
+
+  inside_area = np.sum(f(x) > y)
+  outside_area = np.sum(f(x) < y)
+
+  area = (xmax - xmin) * (ymax - ymin) * (inside_area / (inside_area + outside_area))
+  if visualize:
+    x_values = np.linspace(xmin, xmax, 100)
+    y_values = f(x_values)
+    plt.plot(x_values, y_values, 'k-')
+    plt.scatter(x[f(x) > y], y[f(x) > y], color='b')
+    plt.scatter(x[f(x) < y], y[f(x) < y], color='r')
+    plt.title(f"Area: {area:.5f}")
+    plt.show()
+  return area
+```
+Run this code, we can get the graph
+```python
+trap = mcintegrate(mycircle, -2, 2, 0, 2, visualize=True)
+```
+![Untitled](https://github.com/user-attachments/assets/8c573258-cceb-42b1-848b-1b8f7ef2e0c2)
